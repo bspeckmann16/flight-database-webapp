@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Performance Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Flight Performance Dashboard</h1>
+
+        <p>
+            Explore historical U.S. flight performance data.
+        </p>
+
+        <form action="/search" method="GET">
+            <label for="origin">Origin Airport:</label>
+            <input type="text" id="origin" name="origin"
+                   placeholder="e.g. ORD">
+
+            <label for="airline">Airline:</label>
+            <input type="text" id="airline" name="airline"
+                   placeholder="e.g. United">
+
+            <button type="submit">Search Flights</button>
+        </form>
+    </div>
+</body>
+</html>
