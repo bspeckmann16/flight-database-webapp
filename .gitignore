@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Flight Database Web Application
+
+# Local environment files
+.env.*
+!.env.example
+
+# PostgreSQL credentials and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+pgpass.conf
+.pgpass
+
+# Local datasets and database backups
+data/
+backups/
+*.sql.gz
+*.dump
+
+# macOS files
+.DS_Store
