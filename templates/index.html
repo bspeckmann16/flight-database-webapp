@@ -1,31 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flight Performance Dashboard</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <div class="container">
-        <h1>Flight Performance Dashboard</h1>
 
-        <p>
-            Explore historical U.S. flight performance data.
-        </p>
+{% extends "base.html" %}
 
-        <form action="/search" method="GET">
-            <label for="origin">Origin Airport:</label>
-            <input type="text" id="origin" name="origin"
-                   placeholder="e.g. ORD">
+{% block content %}
+<div class="container">
+    <h1>Flight Performance Dashboard</h1>
 
-            <label for="airline">Airline:</label>
-            <input type="text" id="airline" name="airline"
-                   placeholder="e.g. United">
+    <p>Explore historical U.S. flight performance data.</p>
 
-            <button type="submit">Search Flights</button>
-        </form>
-    </div>
-</body>
-</html>
+    <form action="{{ url_for('search') }}" method="GET">
+
+        <label for="origin">Origin Airport</label>
+        <input
+            type="text"
+            id="origin"
+            name="origin"
+            placeholder="e.g. ORD"
+            maxlength="3"
+        >
+
+        <label for="destination">Destination Airport</label>
+        <input
+            type="text"
+            id="destination"
+            name="destination"
+            placeholder="e.g. LAX"
+            maxlength="3"
+        >
+
+        <label for="airline">Airline</label>
+        <input
+            type="text"
+            id="airline"
+            name="airline"
+            placeholder="e.g. United Airlines"
+        >
+
+        <label for="start_date">Start Date</label>
+        <input
+            type="date"
+            id="start_date"
+            name="start_date"
+        >
+
+        <label for="end_date">End Date</label>
+        <input
+            type="date"
+            id="end_date"
+            name="end_date"
+        >
+
+        <button type="submit">Search Flights</button>
+
+    </form>
+</div>
+{% endblock %}

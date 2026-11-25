@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+
+    <h1>Flight Search Results</h1>
+
+    <p>{{ flights|length }} matching flights found.</p>
+
+    {% if flights %}
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Airline</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Departure Delay</th>
+                    <th>Arrival Delay</th>
+                    <th>Cancelled</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for flight in flights %}
+                <tr>
+                    <td>{{ flight.flight_date }}</td>
+                    <td>{{ flight.airline }}</td>
+                    <td>{{ flight.origin }}</td>
+                    <td>{{ flight.destination }}</td>
+
+                    <td>
+                        {% if flight.departure_delay is not none %}
+                            {{ flight.departure_delay }} min
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if flight.arrival_delay is not none %}
+                            {{ flight.arrival_delay }} min
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ "Yes" if flight.cancelled else "No" }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <p>No flights match your search criteria.</p>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        Back to Search
+    </a>
+
+</div>
+{% endblock %}
