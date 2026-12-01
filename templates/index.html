@@ -7,6 +7,10 @@
 
     <p>Explore historical U.S. flight performance data.</p>
 
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
     <form action="{{ url_for('search') }}" method="GET">
 
         <label for="origin">Origin Airport</label>
@@ -32,7 +36,7 @@
             type="text"
             id="airline"
             name="airline"
-            placeholder="e.g. United Airlines"
+            placeholder="e.g. 9E"
         >
 
         <label for="start_date">Start Date</label>
@@ -48,6 +52,29 @@
             id="end_date"
             name="end_date"
         >
+
+        <label for="flight_number">Flight Number</label>
+        <input
+            type="text"
+            id="flight_number"
+            name="flight_number"
+            placeholder="e.g. 1234"
+        >
+
+        <label for="cancelled">Cancellation Status</label>
+        <select id="cancelled" name="cancelled">
+            <option value="all">All Flights</option>
+            <option value="true">Cancelled Only</option>
+            <option value="false">Not Cancelled</option>
+        </select>
+
+        <label for="diverted">Diversion Status</label>
+        <select id="diverted" name="diverted">
+            <option value="all">All Flights</option>
+            <option value="true">Diverted Only</option>
+            <option value="false">Not Diverted</option>
+        </select>
+
 
         <button type="submit">Search Flights</button>
 

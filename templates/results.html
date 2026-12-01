@@ -6,7 +6,7 @@
 
     <h1>Flight Search Results</h1>
 
-    <p>{{ flights|length }} matching flights found.</p>
+    <p>{{ flights|length }} matching flights displayed (maximum 100).</p>
 
     {% if flights %}
 
@@ -16,11 +16,15 @@
                 <tr>
                     <th>Date</th>
                     <th>Airline</th>
+                    <th>Flight Number</th>
                     <th>Origin</th>
                     <th>Destination</th>
                     <th>Departure Delay</th>
                     <th>Arrival Delay</th>
                     <th>Cancelled</th>
+                    <th>Cancellation Code</th>
+                    <th>Diverted</th>
+                    <th>Distance</th>
                 </tr>
             </thead>
 
@@ -28,8 +32,13 @@
                 {% for flight in flights %}
                 <tr>
                     <td>{{ flight.flight_date }}</td>
+
                     <td>{{ flight.airline }}</td>
+
+                    <td>{{ flight.flight_number }}</td>
+
                     <td>{{ flight.origin }}</td>
+
                     <td>{{ flight.destination }}</td>
 
                     <td>
@@ -51,6 +60,27 @@
                     <td>
                         {{ "Yes" if flight.cancelled else "No" }}
                     </td>
+
+                    <td>
+                        {% if flight.cancellation_code %}
+                            {{ flight.cancellation_code }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {{ "Yes" if flight.diverted else "No" }}
+                    </td>
+
+                    <td>
+                        {% if flight.distance is not none %}
+                            {{ flight.distance }} miles
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
                 </tr>
                 {% endfor %}
             </tbody>
