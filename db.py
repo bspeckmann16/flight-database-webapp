@@ -22,7 +22,7 @@ FLIGHT_COLUMNS = """
     destination,
     departure_delay,
     arrival_delay,
-    canvelled,
+    cancelled,
     cancellation_code,
     diverted,
     distance
