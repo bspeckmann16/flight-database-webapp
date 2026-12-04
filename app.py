@@ -102,10 +102,10 @@ def search():
         ), 400
 
     except (DatabaseError, OSError):
-        app.logger.excpetion("Flight search failed")
+        app.logger.exception("Flight search failed")
         return render_template(
             "index.html",
-            erorr="Database temporarily unavailable."
+            error="Database temporarily unavailable."
         ), 503
 
     
